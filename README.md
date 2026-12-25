@@ -13,19 +13,18 @@ English · [简体中文](README.zh-CN.md) · [![Version](https://img.shields.io
 ## How It Works
 
 ```mermaid
-flowchart TD
-    A["User Request · Scientific Plotting in Python"] --> B["1. Scientific Meaning & Data Rigor · Exact bounds & stats"]
-    B --> C["2. Explicit & Editable Code · Flat single-line params, no black boxes"]
-    C --> T["3a. Unified Typography · FontProperties, MathText, native units & minus/zero"]
-    C --> S["3b. Semantic Color Mapping · Physical meaning, 1 channel 1 dimension"]
-    C --> L["3c. Layout & Dynamic Anchors · Title pad, axis gaps, legend & offset points"]
-    T --> G{"4. Visual QA requested or high layout risk?"}
+flowchart LR
+    A["Request & Data"] --> B["Scientific Rigor & Explicit Code"]
+    B --> T["Typography & Symbols"]
+    B --> S["Semantic Colors"]
+    B --> L["Layout & Dynamic Anchors"]
+    T --> G["Delivery Gate"]
     S --> G
     L --> G
-    G -- "No / Code-only" --> D1["Clean Editable Script · Zero temp files"]
-    G -- "Yes" --> V1["Render PNG & Post-render Visual QA (7 checks)"]
-    V1 -- "Collision / Crowding" --> L
-    V1 -- "Pass & Cleanup Temp" --> D2["Publication Output · 600 DPI PNG / Editable Vector PDF & SVG"]
+    G -- "Code-only" --> D1["Clean Editable Script"]
+    G -- "Visual QA" --> V1["Render & 7-Check QA"]
+    V1 -. "Refine" .-> G
+    V1 -- "Pass" --> D2["600 DPI PNG / PDF & SVG"]
 ```
 
 ## Project Positioning & Key Capabilities

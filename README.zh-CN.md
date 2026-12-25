@@ -13,19 +13,18 @@
 ## 工作原理（How It Works）
 
 ```mermaid
-flowchart TD
-    A["User Request · Scientific Plotting in Python"] --> B["1. Scientific Meaning & Data Rigor · Exact bounds & stats"]
-    B --> C["2. Explicit & Editable Code · Flat single-line params, no black boxes"]
-    C --> T["3a. Unified Typography · FontProperties, MathText, native units & minus/zero"]
-    C --> S["3b. Semantic Color Mapping · Physical meaning, 1 channel 1 dimension"]
-    C --> L["3c. Layout & Dynamic Anchors · Title pad, axis gaps, legend & offset points"]
-    T --> G{"4. Visual QA requested or high layout risk?"}
+flowchart LR
+    A["需求与数据"] --> B["科学严谨与显式代码"]
+    B --> T["字体与符号体系"]
+    B --> S["语义化配色"]
+    B --> L["布局与动态锚定"]
+    T --> G["分级交付"]
     S --> G
     L --> G
-    G -- "No / Code-only" --> D1["Clean Editable Script · Zero temp files"]
-    G -- "Yes" --> V1["Render PNG & Post-render Visual QA (7 checks)"]
-    V1 -- "Collision / Crowding" --> L
-    V1 -- "Pass & Cleanup Temp" --> D2["Publication Output · 600 DPI PNG / Editable Vector PDF & SVG"]
+    G -- "仅代码" --> D1["干净可改脚本"]
+    G -- "视觉质检" --> V1["渲染与 7 项复核"]
+    V1 -. "调参" .-> G
+    V1 -- "通过" --> D2["600 DPI PNG / PDF & SVG"]
 ```
 
 ## 项目定位与核心能力
