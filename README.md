@@ -1,4 +1,4 @@
-# <img src="assets/logo.png" width="48" height="48" align="absmiddle" alt="Scientific Python Style logo"> Scientific Python Style
+# <picture><source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/logo.svg"><img src="assets/logo.svg" width="48" height="48" align="absmiddle" alt="Scientific Python Style logo"></picture> Scientific Python Style
 
 English · [简体中文](README.zh-CN.md) · [![Version](https://img.shields.io/badge/version-v0.2.2-24649E.svg)](CHANGELOG.md) [![License: MIT](https://img.shields.io/badge/License-MIT-36966B.svg)](LICENSE)
 
@@ -57,7 +57,11 @@ scientific-python-style/
 ├── LICENSE                                   # MIT License
 ├── .gitignore                                # Git ignore rules
 ├── assets/
-│   └── logo.png                              # Minimalist scientific Python emblem logo
+│   ├── logo.svg                              # Primary flat vector logo (#24649E & #B31C36, transparent)
+│   ├── logo-dark.svg                         # Dark-mode rounded cream badge vector logo
+│   ├── logo.png                              # 512x512 transparent high-res PNG
+│   ├── logo-mono-black.svg                   # Monochrome dark vector variant
+│   └── logo-mono-white.svg                   # Monochrome white vector variant
 ├── references/                               # On-demand reference guides
 │   ├── coding-style.md                       # Compact formatting, naming, and Spyder habits
 │   ├── data-processing.md                    # pandas/NumPy alignment and missing-data checks
@@ -110,3 +114,4 @@ Reference environment: Python `3.9.13` (Windows 64-bit) with `numpy`, `pandas`, 
 
 - Released under the [MIT License](LICENSE).
 - Contains only guidelines, synthetic examples, and assets—**no real research data or unpublished results**.
+- Independent open-source community project; not affiliated with or endorsed by the Python Software Foundation (PSF).

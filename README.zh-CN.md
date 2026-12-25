@@ -1,4 +1,4 @@
-# <img src="assets/logo.png" width="48" height="48" align="absmiddle" alt="Scientific Python Style logo"> Scientific Python Style
+# <picture><source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/logo.svg"><img src="assets/logo.svg" width="48" height="48" align="absmiddle" alt="Scientific Python Style logo"></picture> Scientific Python Style
 
 [English](README.md) · 简体中文 · [![Version](https://img.shields.io/badge/version-v0.2.2-24649E.svg)](CHANGELOG.md) [![License: MIT](https://img.shields.io/badge/License-MIT-36966B.svg)](LICENSE)
 
@@ -57,7 +57,11 @@ scientific-python-style/
 ├── LICENSE                                   # MIT 开源许可证
 ├── .gitignore                                # Git 忽略规则
 ├── assets/
-│   └── logo.png                              # 极简科研 Python 风格徽标
+│   ├── logo.svg                              # 主标：纯平红蓝透明矢量版（#24649E & #B31C36）
+│   ├── logo-dark.svg                         # 深色模式适配：圆角暖米白徽章矢量版
+│   ├── logo.png                              # 512x512 透明高清 PNG
+│   ├── logo-mono-black.svg                   # 单色深黑矢量版
+│   └── logo-mono-white.svg                   # 单色纯白矢量版
 ├── references/                               # 按任务类型渐进加载的细分规范
 │   ├── coding-style.md                       # 排版、命名、分节与 Spyder 习惯
 │   ├── data-processing.md                    # pandas/NumPy 数据处理与索引对齐规范
@@ -110,3 +114,4 @@ python examples/semantic_multipanel_example.py
 
 - 本项目采用 [MIT License](LICENSE) 开源许可。
 - 仅包含规范文档、合成数据示例与徽标资源，**不包含任何真实科研数据或未发表研究结果**。
+- 独立的开源社区项目，与 Python Software Foundation（PSF）无隶属或官方背书关系。
