@@ -57,7 +57,7 @@ scientific-python-style/
 ├── LICENSE                                   # MIT License
 ├── .gitignore                                # Git ignore rules
 ├── assets/
-│   └── logo.png                              # Minimalist serif monogram logo (Py)
+│   └── logo.png                              # Minimalist scientific Python emblem logo
 ├── references/                               # On-demand reference guides
 │   ├── coding-style.md                       # Compact formatting, naming, and Spyder habits
 │   ├── data-processing.md                    # pandas/NumPy alignment and missing-data checks

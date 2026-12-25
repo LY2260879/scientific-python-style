@@ -57,7 +57,7 @@ scientific-python-style/
 ├── LICENSE                                   # MIT 开源许可证
 ├── .gitignore                                # Git 忽略规则
 ├── assets/
-│   └── logo.png                              # 极简衬线 Monogram 徽标（Py）
+│   └── logo.png                              # 极简科研 Python 风格徽标
 ├── references/                               # 按任务类型渐进加载的细分规范
 │   ├── coding-style.md                       # 排版、命名、分节与 Spyder 习惯
 │   ├── data-processing.md                    # pandas/NumPy 数据处理与索引对齐规范
