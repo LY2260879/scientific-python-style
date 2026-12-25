@@ -2,7 +2,7 @@
 
 English · [简体中文](README.zh-CN.md) · [![Version](https://img.shields.io/badge/version-v0.2.2-24649E.svg)](CHANGELOG.md) [![License: MIT](https://img.shields.io/badge/License-MIT-36966B.svg)](LICENSE)
 
-**Agent Skill for publication-ready scientific plotting in Python (Matplotlib), enforcing scientific rigor, Semantic Color Mapping, unified typography, explicit layout control, and Post-render Visual QA.** Also includes optional modules for compact, inspectable scientific data processing and modeling scripts.
+**Agent Skill for rigorous scientific Python workflows and publication-ready plotting, featuring Semantic Color Mapping, unified typography, explicit layout control, and Post-render Visual QA.** Keeps research code compact, explicit, and easy to modify while ensuring figures meet publication standards.
 
 [Design Philosophy](#design-philosophy) · [How It Works](#how-it-works) · [Capabilities](#project-positioning--key-capabilities) · [Structure](#repository-structure) · [Install](#installation--usage) · [Examples](#examples) · [Release notes](CHANGELOG.md)
 
@@ -30,7 +30,7 @@ flowchart TD
 
 ## Project Positioning & Key Capabilities
 
-This project is **not** a generic software engineering style guide or a rigid PEP 8 formatter. Its core focus is **publication-ready scientific plotting in Python (Matplotlib)**, supported by compact, readable scientific code conventions for interactive environments (Spyder, Jupyter, VS Code) and optional data/modeling modules. You are welcome to fork it and customize the default font setup (`Times New Roman`, `my_font1`-`my_font4`) or semantic color palette for your own discipline.
+This project is **not** a generic software engineering style guide or a rigid PEP 8 formatter. Its core focus is **rigorous scientific Python workflows and publication-ready plotting**, supported by compact, readable scientific code conventions for interactive environments (Spyder, Jupyter, VS Code) and optional data/modeling modules. You are welcome to fork it and customize the default font setup (`Times New Roman`, `my_font1`-`my_font4`) or semantic color palette for your own discipline.
 
 - **Explicit & Editable Parameters (easy secondary editing)**: Every plotting parameter (font size, color, linewidth, `pad`, `labelpad`, limits, ticks, margins) is written explicitly in compact single-line calls with minimal necessary extraction and zero black-box wrappers. X and Y axes are controlled independently (never relying solely on global `rcParams` font size), keeping `tick_params(pad)`, `labelpad`, and `set_title(pad)` strictly distinct.
 - **Scientific Rigor & Physical Boundary Protection**: Protects raw data copies, forbids unrequested interpolation, outlier removal, smoothing, or axis truncation; strictly distinguishes percentile ranges (`P05-P95`) from confidence intervals; respects exact physical boundaries (`0`, `1`, `100%`) as valid axis endpoints.

@@ -2,7 +2,7 @@
 
 [English](README.md) · 简体中文 · [![Version](https://img.shields.io/badge/version-v0.2.2-24649E.svg)](CHANGELOG.md) [![License: MIT](https://img.shields.io/badge/License-MIT-36966B.svg)](LICENSE)
 
-**面向 Python（Matplotlib）出版级科研绘图的 AI Agent Skill，强调科学严谨性、语义驱动配色（Semantic Color Mapping）、统一字体符号体系、显式布局控制与渲染后视觉质量检查（Post-render Visual QA）。** 同时附带简洁、可交互的科研数据处理与建模代码规范模块。
+**面向严谨科研 Python 工作流与出版级绘图的 AI Agent Skill，涵盖语义化配色（Semantic Color Mapping）、统一字体符号体系、显式布局控制与渲染后视觉质量检查（Post-render Visual QA）。** 在保持科研代码紧凑、显式、方便二次修改的同时，让图表达到学术出版水准。
 
 [设计理念](#设计理念) · [工作原理](#工作原理how-it-works) · [核心能力](#项目定位与核心能力) · [目录结构](#目录结构) · [安装与使用](#安装与使用) · [示例脚本](#示例脚本) · [版本记录](CHANGELOG.md)
 
@@ -30,7 +30,7 @@ flowchart TD
 
 ## 项目定位与核心能力
 
-本项目**不是**通用软件工程规范，也**不是**机械式的 PEP 8 格式化指南。核心聚焦于 **Python（Matplotlib）出版级科研绘图规范**，同时兼顾交互式环境（Spyder / Jupyter / VS Code）下的可读性与可选的数据处理、建模配套规范。欢迎各学科科研人员 Fork 后按需替换默认字体变量（如 Times New Roman、`my_font1`-`my_font4`）与推荐语义色板。
+本项目**不是**通用软件工程规范，也**不是**机械式的 PEP 8 格式化指南。核心聚焦于 **严谨的科研 Python 工作流与出版级绘图规范**，同时兼顾交互式环境（Spyder / Jupyter / VS Code）下的可读性与可选的数据处理、建模配套规范。欢迎各学科科研人员 Fork 后按需替换默认字体变量（如 Times New Roman、`my_font1`-`my_font4`）与推荐语义色板。
 
 - **每个参数显式可调，方便二次修改**：字号、颜色、线宽、`pad`、`labelpad`、轴范围、刻度、边距全部以紧凑单行显式写入对应函数（最小必要参数抽离，无黑盒封装类）。X/Y 轴独立控制（禁用全局 `rcParams` 字号一刀切），严格区分 `tick_params(pad)`、`labelpad` 与 `set_title(pad)`。
 - **科学严谨性与物理边界保护**：保护原始数据副本，严禁擅自插值、删异常值、平滑或截断极值；严格区分百分位区间（`P05-P95`）与置信区间；尊重明确物理边界（概率、百分比、归一化指标的 `0`、`1`、`100%` 可直接作为端点）。
