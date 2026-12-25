@@ -14,36 +14,34 @@
 
 ```mermaid
 flowchart TD
-    A["User Request · Scientific Python & Plotting"] --> B["SKILL.md · Core Rules & Progressive Loader"]
-    B --> R1["data-processing.md · Index & Integrity"]
-    B --> R2["machine-learning.md · XGBoost, SHAP & CF"]
-    B --> R3["coding-style.md · Compact & Inspectable"]
-    B --> R4["matplotlib-style.md · 4-Layer Plotting System"]
-    R4 --> P1["1. Scientific Meaning · Exact bounds & stats"]
-    P1 --> P2["2. Semantic Color Mapping · 1 channel, 1 dimension"]
-    P2 --> P3["3. Layout Aesthetics · Title pad, axis gap & offset points"]
-    R1 --> G{"Visual QA requested or high layout risk?"}
-    R2 --> G
-    R3 --> G
-    P3 --> G
-    G -- "No / Code-only" --> D1["Clean Interactive Script · Zero temp files"]
+    A["User Request · Scientific Plotting in Python"] --> B["1. Scientific Meaning & Data Rigor · Exact bounds & stats"]
+    B --> C["2. Explicit & Editable Code · Flat single-line params, no black boxes"]
+    C --> T["3a. Unified Typography · FontProperties, MathText, native units & minus/zero"]
+    C --> S["3b. Semantic Color Mapping · Physical meaning, 1 channel 1 dimension"]
+    C --> L["3c. Layout & Dynamic Anchors · Title pad, axis gaps, legend & offset points"]
+    T --> G{"4. Visual QA requested or high layout risk?"}
+    S --> G
+    L --> G
+    G -- "No / Code-only" --> D1["Clean Editable Script · Zero temp files"]
     G -- "Yes" --> V1["Render PNG & Post-render Visual QA (7 checks)"]
-    V1 -- "Collision / Crowding" --> P3
-    V1 -- "Pass & Cleanup Temp" --> D2["Publication Output · 600 DPI PNG / Vector PDF & SVG"]
+    V1 -- "Collision / Crowding" --> L
+    V1 -- "Pass & Cleanup Temp" --> D2["Publication Output · 600 DPI PNG / Editable Vector PDF & SVG"]
 ```
 
 ## 项目定位与核心能力
 
 本项目**不是**通用软件工程规范，也**不是**机械式的 PEP 8 格式化指南。核心聚焦于 **Python（Matplotlib）出版级科研绘图规范**，同时兼顾交互式环境（Spyder / Jupyter / VS Code）下的可读性与可选的数据处理、建模配套规范。欢迎各学科科研人员 Fork 后按需替换默认字体变量（如 Times New Roman、`my_font1`-`my_font4`）与推荐语义色板。
 
+- **每个参数显式可调，方便二次修改**：字号、颜色、线宽、`pad`、`labelpad`、轴范围、刻度、边距全部以紧凑单行显式写入对应函数（最小必要参数抽离，无黑盒封装类）。X/Y 轴独立控制（禁用全局 `rcParams` 字号一刀切），严格区分 `tick_params(pad)`、`labelpad` 与 `set_title(pad)`。
+- **科学严谨性与物理边界保护**：保护原始数据副本，严禁擅自插值、删异常值、平滑或截断极值；严格区分百分位区间（`P05-P95`）与置信区间；尊重明确物理边界（概率、百分比、归一化指标的 `0`、`1`、`100%` 可直接作为端点）。
+- **统一字体与科学符号体系**：协同配置 `FontProperties`、`MathText` 与原生 Unicode 字符（如 `PM$_{2.5}$ (μg/m³)`）。先配 `mathtext.fontset='custom'` 再建 `FontProperties(..., math_fontfamily='custom')`，根治首次运行回退 DejaVu Sans 的问题；普通连字符统一半角 `-`，保留 `axes.unicode_minus=True`（负刻度 `−`）与零刻度 `'0'`；独立调图例字号时复制字体副本传 `prop`。
 - **Semantic Color Mapping（语义驱动的科学配色）**：内置时间/季节（全年 `#252525`、冷季 `#24649E`、暖季 `#B31C36`、春季 `#36966B`、秋季 `#C28A36`）、统计/污染状态（`Q50` / `Q95` / 总体趋势 / 辅助参考线）及变化方向三组基础色板，并遵守三大约束：
   1. 物理意义优先而非机械套色（例如 PM₂.₅ 下降 vs 边界层高度下降）；
   2. 同一视觉通道优先编码一个主要语义维度（避免维度冲突）；
   3. 色觉友好与黑白印刷兼容（配合线型/标记/纹理，按数据类型选用定性/顺序/发散/循环色板）。
-- **显式布局与动态标注锚定**：按标题字号分级设置 `ax.set_title(..., pad=...)`（`6-14 pt`），常规连续轴首尾主刻度留出 `15%-30%` 步长空隙（概率/百分比/归一化等明确物理边界 `0`/`1`/`100%` 例外）；曲线趋势公式采用 `ax.annotate(..., xycoords='data', textcoords='offset points')` 动态锚定拟合线并按需基于显示坐标计算倾角。
-- **统一字体符号体系与出版级输出**：协同配置 `FontProperties`、`MathText` 与原生 Unicode 字符（如 `PM$_{2.5}$ (μg/m³)`）；普通连字符统一半角 `-`，保留 `axes.unicode_minus=True`（负刻度 `−`）与零刻度 `'0'`；支持 `600 dpi` PNG 与可编辑矢量 `PDF`/`SVG`（`pdf.fonttype=42`、`svg.fonttype='none'`）。
-- **资源保护与 Post-render Visual QA（7 项核心视觉复核）**：常规任务默认零执行、零残留纯代码交付；允许或要求渲染复核时，实际读取生成的 PNG 检查标题拥挤度、元素碰撞、标注归属、子图间距、语义色一致性、字体/符号渲染与导出裁切，调整后及时清理临时文件。
-- **交互式科研代码与数据严谨性（配套支撑模块）**：函数参数横向紧凑单行直写，保留有科学意义的中间变量方便交互式查看，坚持最小必要参数抽离；保护原始数据副本，严禁擅自插值/删异常值/平滑/截断，严格校验时间索引对齐与特征列顺序，区分百分位区间（`P05-P95`）与置信区间。
+- **精细空间布局、图例避让与动态标注锚定**：按标题字号分级设置 `ax.set_title(..., pad=...)`（`6-14 pt`），常规连续轴首尾主刻度留出 `15%-30%` 步长空隙；图例优先图内空白避让，按公式复杂度调整 `labelspacing` 与 `wspace`（使用 `constrained_layout` 时不强设 `wspace`）；曲线趋势公式采用 `ax.annotate(..., xycoords='data', textcoords='offset points')` 动态锚定拟合线并按需基于显示坐标计算倾角。
+- **出版级输出与 Post-render Visual QA（7 项核心视觉复核）**：推荐 `150 dpi` 预览、`600 dpi` PNG（按需 LZW `TIFF`）及可编辑矢量 `PDF`/`SVG`（`pdf.fonttype=42`、`svg.fonttype='none'`）。常规单图默认零执行、零残留纯代码交付；允许或要求渲染复核时，实际读取生成的 PNG 检查标题拥挤度、元素碰撞、标注归属、子图间距、语义色一致性、字体/符号渲染与导出裁切，调整后及时清理临时文件。
+- **可选配套模块**：附带面向交互式环境（Spyder / Jupyter / VS Code）的科研数据处理、索引对齐核查与建模代码参考规范。
 
 ## 目录结构
 

@@ -14,36 +14,34 @@ English · [简体中文](README.zh-CN.md) · [![Version](https://img.shields.io
 
 ```mermaid
 flowchart TD
-    A["User Request · Scientific Python & Plotting"] --> B["SKILL.md · Core Rules & Progressive Loader"]
-    B --> R1["data-processing.md · Index & Integrity"]
-    B --> R2["machine-learning.md · XGBoost, SHAP & CF"]
-    B --> R3["coding-style.md · Compact & Inspectable"]
-    B --> R4["matplotlib-style.md · 4-Layer Plotting System"]
-    R4 --> P1["1. Scientific Meaning · Exact bounds & stats"]
-    P1 --> P2["2. Semantic Color Mapping · 1 channel, 1 dimension"]
-    P2 --> P3["3. Layout Aesthetics · Title pad, axis gap & offset points"]
-    R1 --> G{"Visual QA requested or high layout risk?"}
-    R2 --> G
-    R3 --> G
-    P3 --> G
-    G -- "No / Code-only" --> D1["Clean Interactive Script · Zero temp files"]
+    A["User Request · Scientific Plotting in Python"] --> B["1. Scientific Meaning & Data Rigor · Exact bounds & stats"]
+    B --> C["2. Explicit & Editable Code · Flat single-line params, no black boxes"]
+    C --> T["3a. Unified Typography · FontProperties, MathText, native units & minus/zero"]
+    C --> S["3b. Semantic Color Mapping · Physical meaning, 1 channel 1 dimension"]
+    C --> L["3c. Layout & Dynamic Anchors · Title pad, axis gaps, legend & offset points"]
+    T --> G{"4. Visual QA requested or high layout risk?"}
+    S --> G
+    L --> G
+    G -- "No / Code-only" --> D1["Clean Editable Script · Zero temp files"]
     G -- "Yes" --> V1["Render PNG & Post-render Visual QA (7 checks)"]
-    V1 -- "Collision / Crowding" --> P3
-    V1 -- "Pass & Cleanup Temp" --> D2["Publication Output · 600 DPI PNG / Vector PDF & SVG"]
+    V1 -- "Collision / Crowding" --> L
+    V1 -- "Pass & Cleanup Temp" --> D2["Publication Output · 600 DPI PNG / Editable Vector PDF & SVG"]
 ```
 
 ## Project Positioning & Key Capabilities
 
 This project is **not** a generic software engineering style guide or a rigid PEP 8 formatter. Its core focus is **publication-ready scientific plotting in Python (Matplotlib)**, supported by compact, readable scientific code conventions for interactive environments (Spyder, Jupyter, VS Code) and optional data/modeling modules. You are welcome to fork it and customize the default font setup (`Times New Roman`, `my_font1`-`my_font4`) or semantic color palette for your own discipline.
 
+- **Explicit & Editable Parameters (easy secondary editing)**: Every plotting parameter (font size, color, linewidth, `pad`, `labelpad`, limits, ticks, margins) is written explicitly in compact single-line calls with minimal necessary extraction and zero black-box wrappers. X and Y axes are controlled independently (never relying solely on global `rcParams` font size), keeping `tick_params(pad)`, `labelpad`, and `set_title(pad)` strictly distinct.
+- **Scientific Rigor & Physical Boundary Protection**: Protects raw data copies, forbids unrequested interpolation, outlier removal, smoothing, or axis truncation; strictly distinguishes percentile ranges (`P05-P95`) from confidence intervals; respects exact physical boundaries (`0`, `1`, `100%`) as valid axis endpoints.
+- **Unified Typography & Scientific Symbols**: Coordinates `FontProperties`, `MathText`, and native Unicode glyphs (`PM$_{2.5}$ (μg/m³)`). Configures `mathtext.fontset='custom'` before creating `FontProperties(..., math_fontfamily='custom')` to prevent first-run DejaVu Sans fallback; enforces ASCII hyphens (`-`), `axes.unicode_minus=True` (`−`), clean `'0'` ticks, and font copying when sizing legends independently via `prop`.
 - **Semantic Color Mapping**: Recommended base palettes for time/season (Annual `#252525`, Cold `#24649E`, Warm `#B31C36`, Spring `#36966B`, Autumn `#C28A36`), statistical state (`Q50` / `Q95` / trend / reference), and anomaly direction, governed by three rules:
   1. Physical meaning over mechanical rules (e.g., declining PM₂.₅ vs. declining boundary-layer height);
   2. One visual channel encodes one primary semantic dimension (avoiding dimension conflicts);
   3. Colorblind-friendly and grayscale-print compatibility (pairing lines/markers/hatches and choosing Qualitative / Sequential / Diverging / Cyclic palettes by data type).
-- **Explicit layout & dynamic annotation anchoring**: Scales `ax.set_title(..., pad=...)` by font size (`6-14 pt`), keeps non-endpoint axis padding (`15%-30%` of major tick step) while respecting true physical boundaries (`0`/`1`/`100%`), and anchors curve equations via `ax.annotate(..., xycoords='data', textcoords='offset points')` (with display-transform slope angles when rotating on nonlinear axes).
-- **Unified typography & publication export**: Coordinates `FontProperties`, `MathText`, and native Unicode glyphs (`PM$_{2.5}$ (μg/m³)`); enforces ASCII hyphens (`-`), `axes.unicode_minus=True` (`−`), and clean `'0'` ticks; supports `600 dpi` PNG and editable vector `PDF`/`SVG` (`pdf.fonttype=42`, `svg.fonttype='none'`).
-- **Resource-aware delivery & Post-render Visual QA**: Defaults to clean code with zero temp files for routine plots. When rendering is allowed or requested on complex figures, inspects the actual rendered PNG across 7 core checks (title crowding, collisions, label ownership, subplot spacing, semantic color consistency, font/math rendering, and export clipping), adjusts parameters, and cleans up temporary artifacts.
-- **Interactive-friendly scientific code (optional supporting modules)**: Compact single-line function calls, sequential runnable scripts, meaningful intermediate variables for interactive explorers, minimal necessary extraction (no black-box wrapper classes), strict index/feature alignment, and clear separation between percentile ranges (`P05-P95`) and confidence intervals.
+- **Spatial Layout, Legend Avoidance & Dynamic Anchoring**: Scales `ax.set_title(..., pad=...)` by font size (`6-14 pt`), keeps non-endpoint axis padding (`15%-30%` of major tick step) on standard continuous axes, prioritizes in-axes legend placement avoiding data and panel labels, tunes `labelspacing` and `wspace` (skipping forced `wspace` under `constrained_layout`), and anchors curve equations via `ax.annotate(..., xycoords='data', textcoords='offset points')` (with display-transform slope angles when rotating on nonlinear axes).
+- **Publication Export & Post-render Visual QA**: Targets `150 dpi` preview, `600 dpi` PNG (optional LZW `TIFF`), and editable vector `PDF`/`SVG` (`pdf.fonttype=42`, `svg.fonttype='none'`). Routine single plots deliver clean code with zero temp files; when rendering is allowed or requested on complex figures, inspects the actual rendered PNG across 7 core checks (title crowding, collisions, label ownership, subplot spacing, semantic color consistency, font/math rendering, and export clipping), adjusts parameters, and cleans up temporary artifacts.
+- **Optional Supporting Modules**: Includes on-demand reference guides for compact, inspectable scientific data processing, alignment verification, and modeling scripts in interactive environments (Spyder, Jupyter, VS Code).
 
 ## Repository Structure
 
