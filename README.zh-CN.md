@@ -2,7 +2,7 @@
 
 [English](README.md) · 简体中文 · [![Version](https://img.shields.io/badge/version-v0.2.2-24649E.svg)](CHANGELOG.md) [![License: MIT](https://img.shields.io/badge/License-MIT-36966B.svg)](LICENSE)
 
-**一套面向真实科研 Python 工作流（尤其是 Spyder 交互式分析）与出版级 Matplotlib 绘图的 AI Agent Skill。** 覆盖数据处理、机器学习建模（XGBoost / scikit-learn / SHAP）、气象反事实分析、语义驱动配色（Semantic Color Mapping）及渲染后视觉质量检查（Post-render Visual QA）。
+**面向 Python（Matplotlib）出版级科研绘图的 AI Agent Skill，强调科学严谨性、语义驱动配色（Semantic Color Mapping）、统一字体符号体系、显式布局控制与渲染后视觉质量检查（Post-render Visual QA）。** 同时附带简洁、可交互的科研数据处理与建模代码规范模块。
 
 [设计理念](#设计理念) · [工作原理](#工作原理how-it-works) · [核心能力](#项目定位与核心能力) · [目录结构](#目录结构) · [安装与使用](#安装与使用) · [示例脚本](#示例脚本) · [版本记录](CHANGELOG.md)
 
@@ -14,7 +14,7 @@
 
 ```mermaid
 flowchart TD
-    A["User Request · Spyder & Scientific Python"] --> B["SKILL.md · Core Rules & Progressive Loader"]
+    A["User Request · Scientific Python & Plotting"] --> B["SKILL.md · Core Rules & Progressive Loader"]
     B --> R1["data-processing.md · Index & Integrity"]
     B --> R2["machine-learning.md · XGBoost, SHAP & CF"]
     B --> R3["coding-style.md · Compact & Inspectable"]
@@ -26,7 +26,7 @@ flowchart TD
     R2 --> G
     R3 --> G
     P3 --> G
-    G -- "No / Code-only" --> D1["Clean Spyder Script · Zero temp files"]
+    G -- "No / Code-only" --> D1["Clean Interactive Script · Zero temp files"]
     G -- "Yes" --> V1["Render PNG & Post-render Visual QA (7 checks)"]
     V1 -- "Collision / Crowding" --> P3
     V1 -- "Pass & Cleanup Temp" --> D2["Publication Output · 600 DPI PNG / Vector PDF & SVG"]
@@ -34,10 +34,8 @@ flowchart TD
 
 ## 项目定位与核心能力
 
-本项目**不是**通用软件工程规范，也**不是**机械式的 PEP 8 格式化指南，而是一套**观点鲜明（Opinionated）的科研实战 Skill**。欢迎各学科科研人员 Fork 后按需替换默认字体变量（如 Times New Roman、`my_font1`-`my_font4`）与推荐语义色板。
+本项目**不是**通用软件工程规范，也**不是**机械式的 PEP 8 格式化指南。核心聚焦于 **Python（Matplotlib）出版级科研绘图规范**，同时兼顾交互式环境（Spyder / Jupyter / VS Code）下的可读性与可选的数据处理、建模配套规范。欢迎各学科科研人员 Fork 后按需替换默认字体变量（如 Times New Roman、`my_font1`-`my_font4`）与推荐语义色板。
 
-- **Spyder 友好的科研代码**：函数参数横向紧凑单行直写，顺序式可交互脚本，保留有科学意义的中间变量方便在 Variable Explorer 中检查，坚持最小必要参数抽离，拒绝过度封装与黑盒类。
-- **科研数据与建模严谨性**：保护原始数据副本，严禁擅自插值/删异常值/平滑/截断；严格校验时间索引对齐与特征列顺序；严格区分百分位区间（`P05-P95`）与置信区间，以及统计归因与因果推断。
 - **Semantic Color Mapping（语义驱动的科学配色）**：内置时间/季节（全年 `#252525`、冷季 `#24649E`、暖季 `#B31C36`、春季 `#36966B`、秋季 `#C28A36`）、统计/污染状态（`Q50` / `Q95` / 总体趋势 / 辅助参考线）及变化方向三组基础色板，并遵守三大约束：
   1. 物理意义优先而非机械套色（例如 PM₂.₅ 下降 vs 边界层高度下降）；
   2. 同一视觉通道优先编码一个主要语义维度（避免维度冲突）；
@@ -45,6 +43,7 @@ flowchart TD
 - **显式布局与动态标注锚定**：按标题字号分级设置 `ax.set_title(..., pad=...)`（`6-14 pt`），常规连续轴首尾主刻度留出 `15%-30%` 步长空隙（概率/百分比/归一化等明确物理边界 `0`/`1`/`100%` 例外）；曲线趋势公式采用 `ax.annotate(..., xycoords='data', textcoords='offset points')` 动态锚定拟合线并按需基于显示坐标计算倾角。
 - **统一字体符号体系与出版级输出**：协同配置 `FontProperties`、`MathText` 与原生 Unicode 字符（如 `PM$_{2.5}$ (μg/m³)`）；普通连字符统一半角 `-`，保留 `axes.unicode_minus=True`（负刻度 `−`）与零刻度 `'0'`；支持 `600 dpi` PNG 与可编辑矢量 `PDF`/`SVG`（`pdf.fonttype=42`、`svg.fonttype='none'`）。
 - **资源保护与 Post-render Visual QA（7 项核心视觉复核）**：常规任务默认零执行、零残留纯代码交付；允许或要求渲染复核时，实际读取生成的 PNG 检查标题拥挤度、元素碰撞、标注归属、子图间距、语义色一致性、字体/符号渲染与导出裁切，调整后及时清理临时文件。
+- **交互式科研代码与数据严谨性（配套支撑模块）**：函数参数横向紧凑单行直写，保留有科学意义的中间变量方便交互式查看，坚持最小必要参数抽离；保护原始数据副本，严禁擅自插值/删异常值/平滑/截断，严格校验时间索引对齐与特征列顺序，区分百分位区间（`P05-P95`）与置信区间。
 
 ## 目录结构
 
