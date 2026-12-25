@@ -111,3 +111,13 @@ Reference environment: Python `3.9.13` (Windows 64-bit) with `numpy`, `pandas`, 
 - Released under the [MIT License](LICENSE).
 - Contains only guidelines, synthetic examples, and assets, with **no real research data or unpublished results**.
 - Independent open-source community project; not affiliated with or endorsed by the Python Software Foundation (PSF).
+
+## Star History
+
+<a href="https://www.star-history.com/#LY2260879/scientific-python-style&Date">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=LY2260879/scientific-python-style&type=Date&theme=dark" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=LY2260879/scientific-python-style&type=Date" />
+   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=LY2260879/scientific-python-style&type=Date" />
+ </picture>
+</a>

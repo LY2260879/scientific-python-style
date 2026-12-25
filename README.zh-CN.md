@@ -111,3 +111,13 @@ python examples/semantic_multipanel_example.py
 - 本项目采用 [MIT License](LICENSE) 开源许可。
 - 仅包含规范文档、合成数据示例与徽标资源，**不包含任何真实科研数据或未发表研究结果**。
 - 独立的开源社区项目，与 Python Software Foundation（PSF）无隶属或官方背书关系。
+
+## Star History
+
+<a href="https://www.star-history.com/#LY2260879/scientific-python-style&Date">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=LY2260879/scientific-python-style&type=Date&theme=dark" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=LY2260879/scientific-python-style&type=Date" />
+   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=LY2260879/scientific-python-style&type=Date" />
+ </picture>
+</a>
